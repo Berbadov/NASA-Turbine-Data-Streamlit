@@ -28,6 +28,7 @@ SENSORS = {
 }
 CLASSES = ["healthy", f"fail ≤ {WINDOW} cycles"]
 MODEL_URL = "https://sketchfab.com/3d-models/jet-engine-with-two-spools-47756e4d8a1b43188109795177c00e55"
+ENGINE_GIF_URL = "https://i0.wp.com/gregbrownflyingcarpet.com/wp-content/uploads/2009/03/TurbEng-enlarged.gif?ssl=1"
 DATA_URL = "https://www.kaggle.com/datasets/behrad3d/nasa-cmaps"
 NASA_URL = "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
 
@@ -96,6 +97,13 @@ with tabs[0]:
                    "[arnero](https://sketchfab.com/arnero) on Sketchfab, licensed "
                    "[CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Drag to rotate, scroll to zoom.")
     with c2:
+        st.subheader("Engine in motion")
+        components.html(
+            f'<img src="{ENGINE_GIF_URL}" alt="Animated diagram of a working turbine engine" '
+            'style="display:block;width:100%;height:auto;">',
+            height=190,
+        )
+        st.caption("Animation: [Greg Brown's Flying Carpet](https://gregbrownflyingcarpet.com/2009/03/13/how-jet-engines-work/)")
         st.subheader("How a turbine engine works")
         st.markdown("""
 A turbine engine takes air in at the front and pushes it out of the back at much higher pressure and speed.
