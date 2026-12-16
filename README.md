@@ -30,7 +30,7 @@ streamlit run app.py
 ```
 
 ## AI use
-AI tools helped research technical terminology and speed up repetitive coding tasks. The data preparation and analysis are based on the notebook included in this repository which was mostly manual work. Also used for the project instruction compliance check.
+AI tools helped research technical terminology and speed up repetitive (and boring) coding tasks. The data preparation and analysis are based on the notebook included in this repository which was mostly manual work. Also used for the project instruction compliance check.
 
 ## References
 - Saxena, A., Goebel, K., Simon, D., Eklund, N. (2008). *Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation*. PHM 2008.
