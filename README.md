@@ -2,8 +2,8 @@
 
 A Streamlit classification app that predicts whether a turbofan engine will fail within 30 cycles, using NASA C-MAPSS sensor data.
 
-- **Name:** <YOUR NAME SURNAME>
-- **Student number:** <STUDENT NUMBER>
+- **Name:** Beraat YILDIRIM 
+- **Student number:** 0515230029
 - **Live app:** <https://YOUR-APP.streamlit.app>
 
 ## Problem
@@ -35,8 +35,3 @@ streamlit run app.py
 - 3D model: "Jet engine with two spools" by arnero, Sketchfab, CC BY 4.0: https://sketchfab.com/3d-models/jet-engine-with-two-spools-47756e4d8a1b43188109795177c00e55 (embedded with Sketchfab's embed code)
 - scikit-learn documentation (Pipeline, ColumnTransformer, GroupShuffleSplit, RandomForestClassifier): https://scikit-learn.org
 - Streamlit documentation: https://docs.streamlit.io
-
-## AI Use Statement
-I used **Claude (Anthropic)** to convert my own Colab notebook analysis into this Streamlit app and to check it against the
-project instructions. The data exploration, the outlier analysis, the target definition and the model choice come from my notebook.
-I reviewed the generated code and compared its results with my notebook.
