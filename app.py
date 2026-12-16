@@ -11,7 +11,7 @@ from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
-st.set_page_config(page_title="Turbofan Failure Warning", page_icon="✈️", layout="wide")
+st.set_page_config(page_title="Turbofan Failure Warning", layout="wide")
 
 WINDOW = 30
 SENSORS = {
@@ -27,7 +27,7 @@ SENSORS = {
     "W31": "HPT coolant bleed (lbm/s)", "W32": "LPT coolant bleed (lbm/s)",
 }
 CLASSES = ["healthy", f"fail ≤ {WINDOW} cycles"]
-MODEL_URL = "https://sketchfab.com/3d-models/jet-engine-with-two-spools-47756e4d8a1b43188109795177c00e55"
+MODEL_URL = "https://sketchfab.com/3d-models/jet-engine-turbofan-assembly-solidworks-5283cbda1ea2491fb7c8aa04a54ff65e"
 ENGINE_GIF_URL = "https://i0.wp.com/gregbrownflyingcarpet.com/wp-content/uploads/2009/03/TurbEng-enlarged.gif?ssl=1"
 DATA_URL = "https://www.kaggle.com/datasets/behrad3d/nasa-cmaps"
 NASA_URL = "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
@@ -83,7 +83,7 @@ st.sidebar.metric("Error rate", f"{1 - acc:.2%}")
 st.sidebar.caption(f"Random Forest, tested on {test_df['unit_number'].nunique()} engines "
                    f"({len(test_df):,} rows) it never saw during training.")
 
-st.title("✈️ Will this jet engine fail within the next 30 flights?")
+st.title("Will this jet engine fail within the next 30 flights?")
 tabs = st.tabs(["Introduction", "1 · Data Overview", "2 · Visualization", "3 · Pre-processing",
                 "4 · Feature Importance", "5 · Model", "6 · Predict"])
 
@@ -91,11 +91,10 @@ with tabs[0]:
     c1, c2 = st.columns([3, 2])
     with c1:
         # embed code from Sketchfab's "Embed" button
-        components.iframe(MODEL_URL.replace("3d-models/jet-engine-with-two-spools-", "models/") + "/embed?autostart=1",
+        components.iframe(MODEL_URL.replace("3d-models/jet-engine-turbofan-assembly-solidworks-", "models/") + "/embed?autostart=1",
                           height=460)
-        st.caption(f"3D model: [\"Jet engine with two spools\"]({MODEL_URL}) by "
-                   "[arnero](https://sketchfab.com/arnero) on Sketchfab, licensed "
-                   "[CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Drag to rotate, scroll to zoom.")
+        st.caption(f"3D model: [\"Jet engine turbofan assembly\"]({MODEL_URL})"
+                   "Drag to rotate, scroll to zoom.")
     with c2:
         st.subheader("Engine in motion")
         components.html(
@@ -379,6 +378,10 @@ with tabs[6]:
     with c2:
         st.metric("Model accuracy", f"{acc:.2%}")
         st.metric("Error rate", f"{1 - acc:.2%}")
+        st.subheader("Example failure scenarios")
+        st.markdown("**High-pressure compressor degradation**  \nExplore combined changes in HPC outlet pressure (`P30`) and temperature (`T30`).")
+        st.markdown("**Fan degradation**  \nExplore combined changes in fan speed (`Nf`) and bypass ratio (`BPR`).")
+        st.caption("These examples reflect FD004's two simulated fault modes. The model combines all sensor values with flight condition; changing one sensor alone does not guarantee a failure prediction.")
     with c1:
         ex = st.radio("Start from", ["a healthy test engine", "a test engine close to failure"], horizontal=True)
         pool = test_df[test_df["fail_soon"] == (1 if "close" in ex else 0)]

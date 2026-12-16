@@ -4,7 +4,7 @@ A Streamlit classification app that predicts whether a turbofan engine will fail
 
 - **Name:** Beraat YILDIRIM 
 - **Student number:** 0515230029
-- **Live app:** <https://YOUR-APP.streamlit.app>
+- **Live app:** <https://nasaturbine-beraaty.streamlit.app>
 
 ## Problem
 Unplanned engine removals are among the biggest costs in aviation, and replacing parts too early wastes useful engine life.
@@ -29,9 +29,12 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## AI use
+AI tools helped research technical terminology and speed up repetitive coding tasks. The data preparation and analysis are based on the notebook included in this repository.
+
 ## References
 - Saxena, A., Goebel, K., Simon, D., Eklund, N. (2008). *Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation*. PHM 2008.
 - NASA C-MAPSS dataset, Kaggle mirror: https://www.kaggle.com/datasets/behrad3d/nasa-cmaps
-- 3D model: "Jet engine with two spools" by arnero, Sketchfab, CC BY 4.0: https://sketchfab.com/3d-models/jet-engine-with-two-spools-47756e4d8a1b43188109795177c00e55 (embedded with Sketchfab's embed code)
+- 3D model: "Jet engine turbofan assembly" on Sketchfab: https://sketchfab.com/3d-models/jet-engine-turbofan-assembly-solidworks-5283cbda1ea2491fb7c8aa04a54ff65e (embedded with Sketchfab's embed code)
 - scikit-learn documentation (Pipeline, ColumnTransformer, GroupShuffleSplit, RandomForestClassifier): https://scikit-learn.org
 - Streamlit documentation: https://docs.streamlit.io
